@@ -21,7 +21,7 @@ import { site, skills, stats, testimonials, upwork } from '../content/site'
 
 export const Route = createFileRoute('/')({ component: Home })
 
-const [universeDawn, pitchhub, meezan] = projects
+const [universeDawn, hatly, pitchhub, meezan] = projects
 
 const row =
   'group -mx-3 rounded-lg px-3 transition duration-300 hover:bg-fg/[0.06] group-hover/list:opacity-40 hover:opacity-100!'
@@ -118,8 +118,8 @@ function Bio() {
           to founders: I find the product gap, decide how it should work, build it and get it through App Store review.
         </p>
         <p>
-          Right now I lead mobile and platform on {work(universeDawn)}. I also built {work(pitchhub)} and{' '}
-          {work(meezan)}.
+          Right now I lead mobile and platform on {work(universeDawn)} and build the {work(hatly)} delivery app. I
+          also built {work(pitchhub)} and {work(meezan)}.
         </p>
       </Reveal>
       <Reveal delay={0.1} className="mt-8">

@@ -294,7 +294,28 @@ function scale({ light }: Grid): Scene {
   }
 }
 
-const scenes: Record<Project['slug'], (grid: Grid) => Scene> = { 'universe-dawn': planet, pitchhub: pitch, meezan: scale }
+const PIN = ['.###.', '##.##', '.###.', '..#..']
+const BOX = ['###', '###']
+
+function delivery({ light }: Grid): Scene {
+  return {
+    trail: 0.02,
+    tick({ time }) {
+      const trip = (time * 0.5) % 1
+      const arrived = trip > 0.85
+      stamp(light, PIN, 11, 1, arrived ? 1 : 0.5)
+      for (let x = 1; x <= 14; x++) light(x, 9, x % 2 ? 0.3 : 0.15)
+      stamp(light, BOX, 1 + Math.min(trip / 0.85, 1) * 10, 7)
+    },
+  }
+}
+
+const scenes: Record<Project['slug'], (grid: Grid) => Scene> = {
+  'universe-dawn': planet,
+  hatly: delivery,
+  pitchhub: pitch,
+  meezan: scale,
+}
 
 export function WorkThumb({ slug, className }: { slug: Project['slug']; className: string }) {
   return (

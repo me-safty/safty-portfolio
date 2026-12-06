@@ -13,7 +13,7 @@ const screen = (slug: Project['slug'], name: string, shape: Screen['shape'], alt
 })
 
 export type Project = {
-  slug: 'universe-dawn' | 'pitchhub' | 'meezan'
+  slug: 'universe-dawn' | 'hatly' | 'pitchhub' | 'meezan'
   name: string
   kind: string
   role: string
@@ -125,6 +125,110 @@ const universeDawn: Project = {
         {
           title: '10x merged output',
           body: 'October 2026 against my February to September monthly average, with screenshot or recording evidence on every MR.',
+        },
+      ],
+    },
+  ],
+}
+
+const hatly: Project = {
+  slug: 'hatly',
+  name: 'Hatly',
+  kind: 'Village delivery app for Ashmoun, Egypt',
+  role: 'Mobile and backend engineer: customer app, Convex backend and admin dashboard',
+  shortRole: 'Full-stack engineer',
+  result: '163 PRs merged in the first 3 weeks',
+  start: '2026-11',
+  accent: '#f97316',
+  screens: [
+    screen('hatly', 'home', 'phone', 'Hatly home with the delivery village, search, offers and shop types'),
+    screen('hatly', 'shop', 'phone', "A grill restaurant's menu with opening hours, delivery fee and categories"),
+    screen('hatly', 'search', 'phone', 'App-wide search for salad, with results grouped by restaurant'),
+    screen('hatly', 'cart', 'phone', 'Cart for one restaurant with quantities and the subtotal'),
+    screen('hatly', 'location', 'phone', 'Village picker with search and "Use my location"'),
+    screen('hatly', 'welcome', 'phone', 'Welcome screen with sign-in by phone number'),
+  ],
+  summary:
+    "Hatly delivers food and groceries from local shops to the villages of Ashmoun in Menofia. I build the customer app in Expo for Android, iOS and web, Arabic first and right-to-left. For the first two weeks I also built its Convex backend and a web admin dashboard, before the client's .NET backend took over.",
+  facts: [
+    { value: '163', label: 'PRs merged in the first 3 weeks' },
+    { value: '0', label: 'Accounts needed to browse and fill a cart' },
+    { value: '25', label: 'Tables in the Convex backend I built first, with an admin dashboard' },
+  ],
+  sections: [
+    {
+      title: 'Product decisions',
+      items: [
+        {
+          title: 'Guest first',
+          body: 'The app opens without an account. A guest picks a village, browses and fills carts on the device. Sign-in comes only at checkout, and the device carts merge into the account.',
+        },
+        {
+          title: 'Village first',
+          body: 'The first screen is a village picker with search and an optional "Use my location". A village sees every active shop of its district, and an unserved one gets a coverage screen instead of an empty list.',
+        },
+        {
+          title: 'One cart per shop',
+          body: 'Customers keep several carts at once and each order comes from one shop. Checkout is two screens: the cart, then one review page with the address, phone, cash on delivery, a note and a single confirm button.',
+        },
+        {
+          title: 'Arabic search',
+          body: 'Search folds diacritics, hamza and ta marbuta forms and Eastern digits, and strips prefixes like و and ال, so people find a dish however they spell it. A shop is also found by its products.',
+        },
+        {
+          title: 'Order tracking',
+          body: 'Orders show received, preparing, on the way and delivered. A new order can be cancelled for 15 seconds, matching the backend rule.',
+        },
+      ],
+    },
+    {
+      title: 'Convex backend and admin dashboard',
+      items: [
+        {
+          title: 'Backend in Convex',
+          body: '25 tables covering villages and service areas, shops and menus, carts, orders with an event history, riders and their cash, and an audit log. Phone codes go over WhatsApp with send limits and lockout, and scheduled jobs keep shop open state current every minute.',
+        },
+        {
+          title: 'Admin dashboard',
+          body: 'A web dashboard for staff with live orders and an alert sound for new ones, shops, menus and categories, customers, riders and delivery routes, finance and reports, account deletions and the audit log.',
+        },
+        {
+          title: 'Handover to .NET',
+          body: 'When the client settled on their own .NET backend, the app moved over and the Convex adapter came out. The backend and dashboard live on in a private copy of the repo.',
+        },
+      ],
+    },
+    {
+      title: 'Architecture',
+      items: [
+        {
+          title: 'Ports over the backend',
+          body: 'Screens call TanStack Query hooks over app-owned ports and zod domain types, never the generated client. The app ran on the Convex backend and the .NET API side by side, so dropping Convex was almost only deletion.',
+        },
+        {
+          title: 'Contract from OpenAPI',
+          body: 'An Orval client is generated from a pinned snapshot of the .NET spec. A contract suite runs the app\'s ports against the real backend in Docker before any change to that layer.',
+        },
+        {
+          title: 'Fast, forgiving cold start',
+          body: 'The app opens from saved state and refreshes in the background. The query cache persists for 7 days on native, and only a real rejection signs a customer out, never a network error.',
+        },
+        {
+          title: 'Money and retries',
+          body: 'Prices are integer piasters and totals come only from the server. Placing an order sends an idempotency key, so a retry on a bad connection never creates a second order.',
+        },
+      ],
+    },
+    {
+      title: 'Delivery',
+      items: [
+        {
+          title: 'Environments and OTA',
+          body: 'main feeds test, a stage branch feeds stage, and a version tag ships production, each on its own EAS channel. Releases go out as OTA updates unless the native fingerprint changed. Every PR can get a preview build.',
+        },
+        {
+          title: 'End-to-end on Android',
+          body: 'A Maestro flow runs the release build against staging: browse as a guest, add an item, sign up, add an address, place the order and cancel it inside the 15-second window.',
         },
       ],
     },
@@ -263,4 +367,4 @@ const meezan: Project = {
   ],
 }
 
-export const projects: [Project, Project, Project] = [universeDawn, pitchhub, meezan]
+export const projects: [Project, Project, Project, Project] = [universeDawn, hatly, pitchhub, meezan]
