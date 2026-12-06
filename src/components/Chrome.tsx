@@ -87,7 +87,7 @@ export function Contact() {
   }
 
   return (
-    <footer id="contact" className="pt-20 sm:pt-32">
+    <footer id="contact" data-snap className="pt-20 sm:pt-32">
       <SectionLabel glyph="contact">Contact</SectionLabel>
       <Reveal>
         <p className="mt-4 text-xl leading-snug text-soft">
