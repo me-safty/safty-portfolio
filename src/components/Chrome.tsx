@@ -87,8 +87,10 @@ export function Contact() {
   }
 
   return (
-    <footer id="contact" className="pt-32 sm:pt-48">
-      <SectionLabel glyph="contact">Contact</SectionLabel>
+    <footer id="contact" className="pt-24 sm:pt-40">
+      <div className="border-t border-line pt-6">
+        <SectionLabel glyph="contact">Contact</SectionLabel>
+      </div>
       <Reveal>
         <p className="mt-4 text-xl leading-snug text-soft">
           I do my best work next to a founder. If you have a product to scope, build or ship, write to me.

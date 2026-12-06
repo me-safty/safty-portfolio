@@ -15,7 +15,7 @@ import { DeviceReel } from '../components/Device'
 import { Orbit } from '../components/Orbit'
 import { Header, ThemeToggle } from '../components/Chrome'
 import { Reveal, SectionLabel } from '../components/Reveal'
-import { Pipeline, Rating, SkillIcon, StatGraphic, WorkThumb } from '../components/Tiles'
+import { type GlyphName, Pipeline, Rating, SkillIcon, StatGraphic, WorkThumb } from '../components/Tiles'
 import { type Project, projects } from '../content/projects'
 import { site, skills, stats, testimonials, upwork } from '../content/site'
 
@@ -163,7 +163,7 @@ function WorkList() {
 
   return (
     <div
-      className="group/list mt-2"
+      className="group/list mt-6"
       onPointerEnter={(event) => {
         x.jump(popupLeft(event))
         y.jump(event.clientY)
@@ -271,7 +271,7 @@ function Skills() {
   const active = useMotionValue<number | undefined>(undefined)
   return (
     <>
-      <Reveal className="mt-5">
+      <Reveal className="mt-10">
         <Pipeline stations={skills.length} active={active} />
       </Reveal>
       <ul
@@ -300,6 +300,33 @@ function Skills() {
   )
 }
 
+function SectionHeader({
+  glyph,
+  label,
+  title,
+  intro,
+  aside,
+}: {
+  glyph: GlyphName
+  label: string
+  title: string
+  intro: string
+  aside?: ReactNode
+}) {
+  return (
+    <div className="border-t border-line pt-6">
+      <div className="flex items-center justify-between">
+        <SectionLabel glyph={glyph}>{label}</SectionLabel>
+        {aside}
+      </div>
+      <Reveal>
+        <p className="mt-6 text-[clamp(2.1rem,7vw,3.25rem)] leading-[1.02] font-semibold tracking-[-0.045em]">{title}</p>
+        <p className="mt-3 text-soft">{intro}</p>
+      </Reveal>
+    </div>
+  )
+}
+
 function Home() {
   return (
     <>
@@ -310,14 +337,24 @@ function Home() {
         </section>
       </div>
 
-      <section id="work" className="pt-32 sm:pt-48">
-        <SectionLabel glyph="work">Work</SectionLabel>
+      <section id="work" className="pt-24 sm:pt-40">
+        <SectionHeader
+          glyph="work"
+          label="Work"
+          title="Selected work"
+          intro="Products I lead or built, from the first commit to the stores."
+        />
         <WorkList />
       </section>
 
-      <section id="numbers" className="pt-32 sm:pt-48">
-        <SectionLabel glyph="numbers">Numbers</SectionLabel>
-        <div className="mt-5 grid grid-cols-2 gap-8 sm:grid-cols-4">
+      <section id="numbers" className="pt-24 sm:pt-40">
+        <SectionHeader
+          glyph="numbers"
+          label="Numbers"
+          title="What it added up to"
+          intro="Four years of shipping, in four numbers."
+        />
+        <div className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 0.06}>
               <Stat stat={stat} />
@@ -326,19 +363,24 @@ function Home() {
         </div>
       </section>
 
-      <section id="clients" className="pt-32 sm:pt-48">
-        <div className="flex items-center justify-between">
-          <SectionLabel glyph="clients">Clients</SectionLabel>
-          <a
-            href={upwork.url}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-dim transition-colors hover:text-fg"
-          >
-            Reviews on Upwork ↗
-          </a>
-        </div>
-        <ul className="group/list mt-2">
+      <section id="clients" className="pt-24 sm:pt-40">
+        <SectionHeader
+          glyph="clients"
+          label="Clients"
+          title="What clients say"
+          intro="Founders and teams I've shipped for."
+          aside={
+            <a
+              href={upwork.url}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-dim transition-colors hover:text-fg"
+            >
+              Reviews on Upwork ↗
+            </a>
+          }
+        />
+        <ul className="group/list mt-6">
           {testimonials.map((quote) => (
             <li key={quote}>
               <Reveal>
@@ -355,8 +397,13 @@ function Home() {
         </ul>
       </section>
 
-      <section id="skills" className="pt-32 sm:pt-48">
-        <SectionLabel glyph="skills">Skills</SectionLabel>
+      <section id="skills" className="pt-24 sm:pt-40">
+        <SectionHeader
+          glyph="skills"
+          label="Skills"
+          title="Across the stack"
+          intro="Product, frontend, mobile, backend, platform and AI, in one pipeline."
+        />
         <Skills />
       </section>
 
