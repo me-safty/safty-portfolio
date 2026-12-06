@@ -14,7 +14,7 @@ import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from '
 import { DeviceReel } from '../components/Device'
 import { Orbit } from '../components/Orbit'
 import { Header, ThemeToggle } from '../components/Chrome'
-import { Reveal, Section, SectionLabel } from '../components/Reveal'
+import { Reveal, SectionLabel } from '../components/Reveal'
 import { Pipeline, Rating, SkillIcon, StatGraphic, WorkThumb } from '../components/Tiles'
 import { type Project, projects } from '../content/projects'
 import { site, skills, stats, testimonials, upwork } from '../content/site'
@@ -300,56 +300,22 @@ function Skills() {
   )
 }
 
-function useGentleSnap() {
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let timer = 0
-    let anchor = scrollY
-    const settle = () => {
-      const direction = Math.sign(scrollY - anchor)
-      anchor = scrollY
-      const blocks = [...document.querySelectorAll<HTMLElement>('[data-snap]')].map((block) =>
-        block.getBoundingClientRect(),
-      )
-      if (direction === 0 || blocks.some((block) => block.top < 0 && block.bottom > innerHeight)) return
-      const end = document.documentElement.scrollHeight - innerHeight
-      const offsets = blocks.map(
-        (block) => Math.min(end, Math.max(0, scrollY + block.top + block.height / 2 - innerHeight / 2)) - scrollY,
-      )
-      const next = offsets
-        .filter((offset) => offset * direction > 1 && Math.abs(offset) < innerHeight * 0.35)
-        .sort((a, b) => Math.abs(a) - Math.abs(b))[0]
-      if (next !== undefined) scrollTo({ top: scrollY + next, behavior: 'smooth' })
-    }
-    const onScroll = () => {
-      clearTimeout(timer)
-      timer = window.setTimeout(settle, 140)
-    }
-    addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      clearTimeout(timer)
-      removeEventListener('scroll', onScroll)
-    }
-  }, [])
-}
-
 function Home() {
-  useGentleSnap()
   return (
     <>
-      <div data-snap className="flex min-h-svh flex-col justify-center pb-10">
+      <div className="flex min-h-svh flex-col justify-center pb-10">
         <Header />
         <section className="pt-10 sm:pt-12">
           <Bio />
         </section>
       </div>
 
-      <Section id="work">
+      <section id="work" className="pt-32 sm:pt-48">
         <SectionLabel glyph="work">Work</SectionLabel>
         <WorkList />
-      </Section>
+      </section>
 
-      <Section id="numbers">
+      <section id="numbers" className="pt-32 sm:pt-48">
         <SectionLabel glyph="numbers">Numbers</SectionLabel>
         <div className="mt-5 grid grid-cols-2 gap-8 sm:grid-cols-4">
           {stats.map((stat, index) => (
@@ -358,9 +324,9 @@ function Home() {
             </Reveal>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <Section id="clients">
+      <section id="clients" className="pt-32 sm:pt-48">
         <div className="flex items-center justify-between">
           <SectionLabel glyph="clients">Clients</SectionLabel>
           <a
@@ -387,12 +353,12 @@ function Home() {
             </li>
           ))}
         </ul>
-      </Section>
+      </section>
 
-      <Section id="skills">
+      <section id="skills" className="pt-32 sm:pt-48">
         <SectionLabel glyph="skills">Skills</SectionLabel>
         <Skills />
-      </Section>
+      </section>
 
       <ScrollHint />
     </>
