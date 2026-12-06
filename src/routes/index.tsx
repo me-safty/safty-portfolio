@@ -310,12 +310,12 @@ function Home() {
         </section>
       </div>
 
-      <section id="work" className="pt-16 sm:pt-24">
+      <section id="work" className="pt-20 sm:pt-32">
         <SectionLabel glyph="work">Work</SectionLabel>
         <WorkList />
       </section>
 
-      <section id="numbers" className="pt-16 sm:pt-24">
+      <section id="numbers" className="pt-20 sm:pt-32">
         <SectionLabel glyph="numbers">Numbers</SectionLabel>
         <div className="mt-5 grid grid-cols-2 gap-8 sm:grid-cols-4">
           {stats.map((stat, index) => (
@@ -326,7 +326,7 @@ function Home() {
         </div>
       </section>
 
-      <section id="clients" className="pt-16 sm:pt-24">
+      <section id="clients" className="pt-20 sm:pt-32">
         <div className="flex items-center justify-between">
           <SectionLabel glyph="clients">Clients</SectionLabel>
           <a
@@ -355,7 +355,7 @@ function Home() {
         </ul>
       </section>
 
-      <section id="skills" className="pt-16 sm:pt-24">
+      <section id="skills" className="pt-20 sm:pt-32">
         <SectionLabel glyph="skills">Skills</SectionLabel>
         <Skills />
       </section>
